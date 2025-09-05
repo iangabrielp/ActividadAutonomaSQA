@@ -1,0 +1,55 @@
+﻿@{
+    ViewData["Title"] = "Inicio";
+}
+
+<div class="container mt-5 text-center">
+    <div class="p-5 shadow rounded bg-light">
+        <h1 class="display-4 fw-bold text-primary mb-3">¡Bienvenido a Pokémon Arena!</h1>
+        <p class="lead text-secondary mb-4">
+            Explora el mundo Pokémon con nuestra aplicación usando <strong>PokeAPI</strong>.<br />
+            Encuentra, selecciona y conoce a tus Pokémon favoritos de manera divertida y elegante.
+        </p>
+
+        <a asp-controller="Pokemons" asp-action="Index" class="btn btn-gradient btn-lg">
+            🔍 Explorar Pokémons
+        </a>
+    </div>
+</div>
+
+<style>
+    
+    .container > div {
+        max-width: 800px;
+        margin: auto;
+    }
+
+    
+    .btn-gradient {
+        background: linear-gradient(90deg, #6a11cb 0%, #2575fc 100%);
+        color: #fff;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        border: none;
+        padding: 12px 30px;
+        transition: all 0.3s ease;
+    }
+
+        .btn-gradient:hover {
+            background: linear-gradient(90deg, #2575fc 0%, #6a11cb 100%);
+            color: #fff;
+            transform: scale(1.05);
+        }
+
+    h1.display-4 {
+        letter-spacing: 1px;
+    }
+
+    p.lead {
+        font-size: 1.25rem;
+        line-height: 1.6;
+    }
+
+    .shadow {
+        box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    }
+</style>

@@ -1,0 +1,141 @@
+﻿@model IEnumerable<WebApplication2.Models.PokemonViewModel>
+
+@{
+    ViewData["Title"] = "Pokémons";
+    int page = ViewBag.Page ?? 1;
+    int limit = ViewBag.Limit ?? 20;
+    int total = ViewBag.Total ?? 0;
+    int totalPages = (int)Math.Ceiling((double)total / limit);
+}
+
+<div class="container mt-5">
+    <h2 class="mb-4 text-center text-primary">🎮 Pokémon Gamer Edition 🎮</h2>
+
+    <form method="get" asp-action="Index" class="mb-4 d-flex justify-content-center">
+        <input type="text" name="q" class="form-control me-2 search-input" placeholder="Buscar Pokémon" />
+        <button type="submit" class="btn btn-gradient">Buscar</button>
+    </form>
+
+    <div class="row">
+        @if (Model != null && Model.Any())
+        {
+            foreach (var p in Model)
+            {
+                <div class="col-md-3 mb-4">
+                    <div class="card shadow-lg rounded border-0 pokemon-card text-center">
+                        <img src="@p.ImageUrl" class="card-img-top p-3" alt="@p.Name" style="height:150px; object-fit:contain;" />
+                        <div class="card-body">
+                            <h5 class="card-title text-capitalize text-primary">@p.Name</h5>
+                            <p class="text-muted">ID: @p.Id</p>
+                            <a asp-action="Details" asp-route-id="@p.Id" class="btn btn-gradient btn-sm">
+                                Ver detalles
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <p class="text-center text-danger">No se encontraron Pokémon.</p>
+        }
+    </div>
+
+    <!-- 🔹 Paginador -->
+    @if (totalPages > 1)
+    {
+        <nav aria-label="Page navigation" class="mt-4">
+            <ul class="pagination justify-content-center">
+                <li class="page-item @(page <= 1 ? "disabled" : "")">
+                    <a class="page-link page-btn" asp-action="Index" asp-route-page="@(page - 1)" asp-route-limit="@limit">&laquo; Anterior</a>
+                </li>
+
+                @for (int i = Math.Max(1, page - 2); i <= Math.Min(totalPages, page + 2); i++)
+                {
+                    <li class="page-item @(i == page ? "active" : "")">
+                        <a class="page-link page-btn @(i == page ? "active-page" : "")" asp-action="Index" asp-route-page="@i" asp-route-limit="@limit">@i</a>
+                    </li>
+                }
+
+                <li class="page-item @(page >= totalPages ? "disabled" : "")">
+                    <a class="page-link page-btn" asp-action="Index" asp-route-page="@(page + 1)" asp-route-limit="@limit">Siguiente &raquo;</a>
+                </li>
+            </ul>
+        </nav>
+    }
+</div>
+
+<style>
+    /* Contenedor centralizado */
+    .container {
+        max-width: 1100px;
+    }
+
+    /* Buscador elegante */
+    .search-input {
+        border-radius: 8px;
+        border: 2px solid #6a11cb;
+        padding: 10px;
+        width: 250px;
+        transition: all 0.3s ease;
+    }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #2575fc;
+            box-shadow: 0 0 8px rgba(37, 117, 252, 0.5);
+        }
+
+    /* Botones estilo gamer */
+    .btn-gradient {
+        background: linear-gradient(90deg, #6a11cb 0%, #2575fc 100%);
+        color: #fff;
+        font-weight: 600;
+        border: none;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+    }
+
+        .btn-gradient:hover {
+            background: linear-gradient(90deg, #2575fc 0%, #6a11cb 100%);
+            transform: scale(1.05);
+            color: #fff;
+        }
+
+    /* Tarjetas Pokémon */
+    .pokemon-card {
+        background-color: #f8f9fa;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+        .pokemon-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+        }
+
+        .pokemon-card .card-title {
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+    /* Paginador */
+    .page-btn {
+        border-radius: 6px;
+        border: 1px solid #6a11cb;
+        color: #6a11cb;
+        font-weight: 500;
+        margin: 0 2px;
+        transition: all 0.3s ease;
+    }
+
+        .page-btn:hover {
+            background: linear-gradient(90deg, #6a11cb 0%, #2575fc 100%);
+            color: #fff;
+        }
+
+    .active-page {
+        background: linear-gradient(90deg, #2575fc 0%, #6a11cb 100%);
+        color: #fff;
+        font-weight: 600;
+    }
+</style>

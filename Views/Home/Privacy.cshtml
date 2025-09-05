@@ -1,0 +1,61 @@
+﻿@{
+    ViewData["Title"] = "Política de Privacidad";
+}
+
+<div class="container mt-5">
+    <div class="p-5 shadow rounded bg-light">
+        <h1 class="display-5 fw-bold text-primary mb-4">Política de Privacidad</h1>
+        <p class="text-secondary mb-3">
+            En <strong>GamerWeb</strong>, nos tomamos muy en serio la privacidad de nuestros usuarios. Esta página detalla cómo recopilamos, usamos y protegemos la información personal.
+        </p>
+        <p class="text-secondary mb-3">
+            Toda la información que compartas con nosotros será utilizada únicamente para mejorar tu experiencia y garantizar un uso seguro de nuestra plataforma.
+        </p>
+        <p class="text-secondary mb-3">
+            Te recomendamos revisar periódicamente esta política, ya que podemos actualizarla para reflejar cambios en nuestras prácticas o en la legislación vigente.
+        </p>
+        <a asp-controller="Home" asp-action="Index" class="btn btn-gradient mt-3">
+            ← Volver al inicio
+        </a>
+    </div>
+</div>
+
+<style>
+  
+    .container > div {
+        max-width: 800px;
+        margin: auto;
+    }
+
+    
+    .btn-gradient {
+        background: linear-gradient(90deg, #6a11cb 0%, #2575fc 100%);
+        color: #fff;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        border: none;
+        padding: 10px 25px;
+        transition: all 0.3s ease;
+        border-radius: 8px;
+    }
+
+        .btn-gradient:hover {
+            background: linear-gradient(90deg, #2575fc 0%, #6a11cb 100%);
+            transform: scale(1.05);
+            color: #fff;
+        }
+
+    h1.display-5 {
+        letter-spacing: 1px;
+    }
+
+    p.text-secondary {
+        font-size: 1.1rem;
+        line-height: 1.6;
+    }
+
+    .shadow {
+        box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    }
+</style>
+
